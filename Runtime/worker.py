@@ -9,6 +9,8 @@ import wave
 
 BASE = Path(__file__).resolve().parent
 WEIGHTS = BASE / "weights"
+GIGA_REV = "323ca6982c2238f9a7dd728e769dce09e1bcb908"
+GIGA_SHA256 = "ebf5be9583bca7f1da466497be1c389f1d0a1b21e20c14ef0fe0ebab06acdea5"
 GIGA = "https://cdn.chatwm.opensmodel.sberdevices.ru/GigaAM/"
 SILERO = "https://models.silero.ai/models/tts/ru/v4_ru.pt"
 HASHES = {
@@ -82,6 +84,11 @@ class Engine:
             from torch.package import PackageImporter
             self.synth = PackageImporter(str(WEIGHTS / "v4_ru.pt")).load_pickle("tts_models", "model")
         else:
+            # Use Python's zip importer for the upstream inference package.
+            # Its offline PyTorch path needs neither ONNX export nor ONNX Runtime.
+            package = BASE / "gigaam.zip"
+            verify(package, GIGA_SHA256)
+            sys.path.insert(0, str(package / ("GigaAM-" + GIGA_REV)))
             import gigaam
             self.recognizer = gigaam.load_model(str(WEIGHTS / "v4_rnnt.ckpt"), device="cpu",
                                               download_root=str(WEIGHTS), fp16_encoder=False)

@@ -42,7 +42,7 @@ if [[ "$(/usr/bin/shasum -a 256 "$tmp/gigaam.zip" | cut -d' ' -f1)" != "$sha" ]]
     echo "Контрольная сумма пакета GigaAM не совпала. Установка остановлена." >&2
     exit 1
 fi
-"${pip[@]}" install --no-deps --force-reinstall "$tmp/gigaam.zip"
+/usr/bin/install -m 600 "$tmp/gigaam.zip" "$root/gigaam.zip"
 "${pip[@]}" check
 "$python" -IB Runtime/worker.py --download "$root/weights" "$@"
 /usr/bin/install -m 600 Runtime/worker.py "$root/worker.py"
