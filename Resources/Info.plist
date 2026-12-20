@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleDevelopmentRegion</key><string>ru</string>
+<key>CFBundleDisplayName</key><string>Стенографист</string>
+<key>CFBundleName</key><string>Стенографист</string>
+<key>CFBundleIdentifier</key><string>site.ndglm.stenografist</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>wav</string>
+				<string>mp3</string>
+				<string>ogg</string>
+				<string>opus</string>
+				<string>flac</string>
+				<string>m4a</string>
+				<string>aac</string>
+			</array>
+			<key>CFBundleTypeName</key>
+			<string>Запись речи</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+		</dict>
+		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>txt</string>
+				<string>md</string>
+			</array>
+			<key>CFBundleTypeName</key>
+			<string>Текст для озвучки</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key><string>Stenografist</string>
+<key>CFBundleIconFile</key><string>Stenografist.icns</string>
+<key>CFBundleShortVersionString</key><string>1.3.0</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+<key>LSMinimumSystemVersion</key><string>15.0</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Записывать и распознавать голос на этом Mac по кнопке записи или сочетанию клавиш для диктовки.</string>
+<key>NSAudioCaptureUsageDescription</key><string>В режиме «Созвон» записывать звук других приложений для локальной стенограммы. Изображение не сохраняется.</string>
+<key>NSQuitAlwaysKeepsWindows</key><false/>
+<key>NSSupportsAutomaticTermination</key><false/>
+</dict>
+</plist>

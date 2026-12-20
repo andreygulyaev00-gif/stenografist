@@ -1,0 +1,40 @@
+name: macOS
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check platform and scripts
+        run: |
+          test "$(uname -m)" = arm64
+          xcrun swiftc --version
+          for script in *.sh Tools/*.sh; do bash -n "$script"; done
+          python3 -IB Tests/WorkerTests.py
+          plutil -lint Resources/Info.plist
+      - name: Install audio tools
+        run: brew list --versions ffmpeg || brew install ffmpeg
+      - name: Run offline tests
+        run: ./test.sh
+      - name: Build and verify app bundle
+        run: |
+          ./build.sh
+          codesign --verify --strict --deep .build/Стенографист.app
+          Tools/release.sh
